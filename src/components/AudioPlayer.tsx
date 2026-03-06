@@ -34,7 +34,7 @@ export default function AudioPlayer() {
     >
       {hasError && (
         <div className="bg-red-900/90 text-red-200 text-xs px-3 py-2 rounded-md border border-red-500/50 backdrop-blur-md shadow-lg">
-          구글 드라이브 보안 정책으로 인해 음원을 불러올 수 없습니다.
+          모바일 환경이나 네트워크 문제로 음원을 재생할 수 없습니다.
         </div>
       )}
       <button
@@ -52,12 +52,14 @@ export default function AudioPlayer() {
       </button>
       
       {/* 
-        드롭박스 음원 링크 (dl=1 로 변경하여 직접 스트리밍)
+        드롭박스 음원 링크 (raw=1 로 변경하여 모바일 직접 스트리밍 지원)
       */}
       <audio
         ref={audioRef}
         loop
-        src="https://www.dropbox.com/scl/fi/u415wzin2xgqb2b94lq66/.mp3?rlkey=wmv2n0d00ov4cbb7tvevb799p&st=1yx5jgm3&dl=1"
+        playsInline
+        preload="auto"
+        src="https://www.dropbox.com/scl/fi/u415wzin2xgqb2b94lq66/.mp3?rlkey=wmv2n0d00ov4cbb7tvevb799p&st=1yx5jgm3&raw=1"
         onError={() => setHasError(true)}
       />
     </motion.div>
